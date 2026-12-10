@@ -1,7 +1,14 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TelegramLink } from "./telegram-link";
+import { Link } from "@tanstack/react-router";
 import { GOLD_SCROLL_SCRUB } from "@/lib/gold-motion";
 const GoldScene = lazy(() => import("./gold-scene"));
 export function GoldWorld() {
@@ -77,12 +84,12 @@ export function GoldWorld() {
               endilikda Telegram’da!
             </h2>
             <p className="section-description">
-              Ajoyib taqinchoqlar dunyosini Telegram Mini App orqali oching va o‘zingizga yoqqanini
-              tanlang.
+              Ajoyib taqinchoqlar dunyosini Telegram Mini App orqali oching va
+              o‘zingizga yoqqanini tanlang.
             </p>
-            <TelegramLink href="https://t.me/kamoliddin_gold_bot">
+            <Link to="/catalog" className="gold-button catalog-entry-link">
               Katalogni ko‘rish
-            </TelegramLink>
+            </Link>
           </div>
           <div className="world-stage" data-scene-ready={ready || undefined}>
             {mounted && (

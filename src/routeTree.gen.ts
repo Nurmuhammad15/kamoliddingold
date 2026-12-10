@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdvantagesRouteImport } from './routes/advantages'
+import { Route as CatalogRouteImport } from './routes/catalog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ApiHealthDbRouteImport } from './routes/api/health/db'
 
@@ -30,6 +31,11 @@ const AdvantagesRoute = AdvantagesRouteImport.update({
   path: '/advantages',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advantages': typeof AdvantagesRoute
+  '/catalog': typeof CatalogRoute
   '/contact': typeof ContactRoute
   '/api/health/db': typeof ApiHealthDbRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advantages': typeof AdvantagesRoute
+  '/catalog': typeof CatalogRoute
   '/contact': typeof ContactRoute
   '/api/health/db': typeof ApiHealthDbRoute
 }
@@ -60,22 +68,32 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advantages': typeof AdvantagesRoute
+  '/catalog': typeof CatalogRoute
   '/contact': typeof ContactRoute
   '/api/health/db': typeof ApiHealthDbRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/advantages' | '/contact' | '/api/health/db'
+  fullPaths:
+    '/' | '/about' | '/advantages' | '/catalog' | '/contact' | '/api/health/db'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/advantages' | '/contact' | '/api/health/db'
+  to:
+    '/' | '/about' | '/advantages' | '/catalog' | '/contact' | '/api/health/db'
   id:
-    '__root__' | '/' | '/about' | '/advantages' | '/contact' | '/api/health/db'
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/advantages'
+    | '/catalog'
+    | '/contact'
+    | '/api/health/db'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdvantagesRoute: typeof AdvantagesRoute
+  CatalogRoute: typeof CatalogRoute
   ContactRoute: typeof ContactRoute
   ApiHealthDbRoute: typeof ApiHealthDbRoute
 }
@@ -103,6 +121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdvantagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -124,6 +149,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdvantagesRoute: AdvantagesRoute,
+  CatalogRoute: CatalogRoute,
   ContactRoute: ContactRoute,
   ApiHealthDbRoute: ApiHealthDbRoute,
 }
