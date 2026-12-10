@@ -8,7 +8,7 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Link } from "@tanstack/react-router";
+import { TelegramLink } from "./telegram-link";
 import { GOLD_SCROLL_SCRUB } from "@/lib/gold-motion";
 const GoldScene = lazy(() => import("./gold-scene"));
 export function GoldWorld() {
@@ -87,9 +87,9 @@ export function GoldWorld() {
               Ajoyib taqinchoqlar dunyosini Telegram Mini App orqali oching va
               o‘zingizga yoqqanini tanlang.
             </p>
-            <Link to="/catalog" className="gold-button catalog-entry-link">
+            <TelegramLink href="https://t.me/kamoliddin_gold_bot" className="catalog-entry-link">
               Katalogni ko‘rish
-            </Link>
+            </TelegramLink>
           </div>
           <div className="world-stage" data-scene-ready={ready || undefined}>
             {mounted && (
