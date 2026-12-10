@@ -1,6 +1,6 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { TelegramLink } from "./telegram-link";
+import { TELEGRAM_CATALOG_URL, TelegramLink } from "./telegram-link";
 
 afterEach(cleanup);
 
@@ -16,7 +16,10 @@ describe("Official Telegram destination", () => {
     }
   });
   it("uses a custom catalog destination for the Gold World button", () => {
-    render(<TelegramLink href="https://t.me/kamoliddin_gold_bot">Katalogni ko‘rish</TelegramLink>);
-    expect(screen.getByRole("link")).toHaveAttribute("href", "https://t.me/kamoliddin_gold_bot");
+    render(<TelegramLink href={TELEGRAM_CATALOG_URL}>Katalogni ko‘rish</TelegramLink>);
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      "https://t.me/kamoliddin_gold_bot?startapp",
+    );
   });
 });

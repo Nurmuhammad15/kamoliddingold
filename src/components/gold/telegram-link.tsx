@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 // Only an owner-supplied destination may be used; never invent a Telegram account.
 export const TELEGRAM_URL: string | null = "https://t.me/kamoliddin_kasimov01";
+export const TELEGRAM_CATALOG_URL = "https://t.me/kamoliddin_gold_bot?startapp";
 export function TelegramLink({
   compact = false,
   hero = false,

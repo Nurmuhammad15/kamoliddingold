@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/gold/site-shell";
-import { TelegramLink } from "@/components/gold/telegram-link";
+import { TELEGRAM_CATALOG_URL, TelegramLink } from "@/components/gold/telegram-link";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -38,7 +38,7 @@ function Contact() {
             Nafis uzuklar, marjonlar va bilaguzuklar. Katalog va buyurtmalar faqat Telegram Mini App
             orqali.
           </p>
-          <TelegramLink>Katalogni ochish</TelegramLink>
+          <TelegramLink href={TELEGRAM_CATALOG_URL}>Katalogni ochish</TelegramLink>
         </div>
       </section>
     </PageShell>

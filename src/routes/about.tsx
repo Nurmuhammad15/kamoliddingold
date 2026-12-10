@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/gold/site-shell";
-import { TelegramLink } from "@/components/gold/telegram-link";
+import { TELEGRAM_CATALOG_URL, TelegramLink } from "@/components/gold/telegram-link";
 import { pageHead } from "@/lib/page-head";
 import portrait from "@/assets/jewelry-portrait.png.asset.json";
 export const Route = createFileRoute("/about")({
@@ -41,7 +41,7 @@ function About() {
             Yaqiningiz uchun unutilmas sovg‘a yoki o‘zingiz uchun alohida e’tibor. Butun
             kolleksiyamiz bilan rasmiy Telegram Mini App’da tanishing.
           </p>
-          <TelegramLink>Kolleksiyani kashf eting</TelegramLink>
+          <TelegramLink href={TELEGRAM_CATALOG_URL}>Kolleksiyani kashf eting</TelegramLink>
         </div>
       </section>
     </PageShell>
